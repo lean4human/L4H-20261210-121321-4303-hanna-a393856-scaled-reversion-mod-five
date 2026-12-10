@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The series $A(x)=\\sum_{n\\ge 1}a(n)x^n$ has integer coefficients and zero constant term.",
+      "id": "series-domain-and-zero",
+      "lean_fragment": "∀ A : PowerSeries ℤ, PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\frac{xA(4x)}{4}=\\sum_{n\\ge 1}4^{n-1}a(n)x^{n+1}$ is an integral series. The inner series has zero constant term, so the composition is defined in $\\mathbb{Z}[[x]]$.",
+      "id": "integral-inner-series",
+      "lean_fragment": "PowerSeries.X - PowerSeries.X ^ 2 *\n    PowerSeries.mk (fun k => (4 : ℤ) ^ k * PowerSeries.coeff (k + 1) A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is specified by the formal composition\n$$\nA\\!\\left(x-\\frac{xA(4x)}{4}\\right)=x.\n$$",
+      "id": "defining-composition",
+      "lean_fragment": "A.subst (hannaA393856Inner A) = PowerSeries.X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the coefficient of $x^n$ in the ordinary formal generating series $A(x)$ of OEIS A393856. Prove or disprove that $a(n)\\equiv 1\\pmod{5}$ for every integer $n\\ge 1$.",
+      "id": "all-positive-indices-mod-five",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → PowerSeries.coeff n A % 5 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4131fa75a066f8c2bcda346e4e5d61fa946b5f06",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the scale-four composition over the integers and asks for residue one modulo five at every positive index.",
+      "credit": "Paul D. Hanna proposed the congruence in OEIS A393856. The fixed TrureTuring declaration hanna_a393856 supplies the Lean proof.",
+      "motivation": "The conjecture asks whether the self-referential composition for A393856 forces one fixed residue for every positive-degree coefficient.",
+      "statement": "Let $a(n)$ be the coefficient of $x^n$ in the ordinary formal generating series $A(x)$ of OEIS A393856. Prove or disprove that $a(n)\\equiv 1\\pmod{5}$ for every integer $n\\ge 1$.",
+      "title": "Hanna’s modulo-five conjecture for OEIS A393856"
+    },
+    "zh": {
+      "contribution": "目标在整系数形式幂级数中编码缩放因子为 4 的复合方程，并对每个正整数下标要求系数模 5 余 1。",
+      "credit": "Paul D. Hanna 在 OEIS A393856 中提出这条同余猜想。固定版本中 TrureTuring 的 hanna_a393856 给出 Lean 证明。",
+      "motivation": "OEIS A393856 的生成级数由含自身的形式复合方程确定。原猜想问其每个正次数的系数是否都有同一个模 5 余数。",
+      "statement": "设 $a(n)$ 是 OEIS A393856 的普通形式生成级数 $A(x)$ 中 $x^n$ 的系数。证明或否证对每个整数 $n\\ge 1$ 都有 $a(n)\\equiv 1\\pmod{5}$。",
+      "title": "Hanna 的 OEIS A393856 模 5 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121321-4303-hanna-a393856-scaled-reversion-mod-five",
+  "review_scope": {
+    "boundary_cases": "The defining series has zero constant term. The inner term starts with X and the asserted coefficient range begins at degree one.",
+    "correspondence": {
+      "conclusion": "At each positive index, Lean states that the integer coefficient has remainder one modulo five, which is the original congruence.",
+      "correspondence": "Reindexing n=k+1 gives the correction term of degree k+2, with weight 4^k. The pinned existence and uniqueness statements identify the series.",
+      "definitions": "The series has integer coefficients starting at degree one. The Lean inner series uses X squared and the shifted coefficients to encode x minus xA(4x)/4.",
+      "hypotheses": "Lean assumes zero constant coefficient and the displayed composition equal to X for the same integral formal series.",
+      "reviewer": "site-review-RAO9ritIcptRgiYoYlPn0KZMrBQW5WjIHoWf7XJXUKc",
+      "scope": "The second COMMENTS conjecture covers all positive indices at scale four. The first COMMENTS conjecture is a separate parity equivalence.",
+      "source_statement": "OEIS A393856, second conjecture in COMMENTS, asserts a(n) == 1 (mod 5) for n >= 1. NAME, OFFSET and FORMULA (1) define the sequence."
+    },
+    "dependencies": "The target uses Mathlib PowerSeries.subst. Pinned TrureTuring argument, generating_equation and generating_unique identify the source series.",
+    "domains": "The coefficient ring is the integers and the index ranges over the positive naturals, equivalently the integers at least one.",
+    "nonvacuity": "The fixed generating_equation at scale four supplies an integral solution of the composition with zero constant coefficient and linear coefficient one.",
+    "preparer": "site-publication-4131fa75a066f8c2bcda346e4e5d61fa946b5f06",
+    "reviewer": "site-review-RAO9ritIcptRgiYoYlPn0KZMrBQW5WjIHoWf7XJXUKc",
+    "source_sha256": "8775cc13bafeaad7067152f41df7acc92eb329ec948d24abe774956681da240b",
+    "target_digest": "647e342eefdd3022f45c347d8c1768ad719c364b0a9e6e783c3b7a2952dc4362"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "COMMENTS, second conjecture (“Conjecture: a(n) == 1 (mod 5) for n >= 1.”). See NAME and FORMULA (1) for the defining equation and OFFSET for the starting index.",
+    "path": "README.md",
+    "prior_credit": "Hanna posed the congruence in OEIS A393856. TrureTuring’s pinned Lean theorem hanna_a393856 proves it for every positive index.",
+    "revision": "4131fa75a066f8c2bcda346e4e5d61fa946b5f06",
+    "sha256": "8775cc13bafeaad7067152f41df7acc92eb329ec948d24abe774956681da240b"
+  },
+  "source_digest": "8775cc13bafeaad7067152f41df7acc92eb329ec948d24abe774956681da240b",
+  "sources": {
+    "README.md": {
+      "sha256": "8775cc13bafeaad7067152f41df7acc92eb329ec948d24abe774956681da240b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\n/-- The inner series in the defining composition for OEIS A393856. -/\nnoncomputable def hannaA393856Inner (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  PowerSeries.X - PowerSeries.X ^ 2 *\n    PowerSeries.mk (fun k => (4 : ℤ) ^ k * PowerSeries.coeff (k + 1) A)\n\n/-- All positive-index coefficients of the OEIS series have residue one modulo five. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, PowerSeries.constantCoeff A = 0 →\n    A.subst (hannaA393856Inner A) = PowerSeries.X →\n    ∀ n : ℕ, 1 ≤ n → PowerSeries.coeff n A % 5 = 1\n",
+    "state": "preparing",
+    "target_digest": "647e342eefdd3022f45c347d8c1768ad719c364b0a9e6e783c3b7a2952dc4362"
+  },
+  "target_id": "proposition"
+}

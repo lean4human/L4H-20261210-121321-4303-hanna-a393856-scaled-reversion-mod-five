@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OFFSET starts at one. The zero constant term specifies the generating series, while the congruence starts at degree one.",
+      "clause": "series-domain-and-zero",
+      "conclusion": "The target asks for an assertion about integer coefficients of precisely this series; the degree-zero coefficient is excluded.",
+      "definitions": "A is an ordinary formal power series over the integers and a(n) is its degree-n coefficient.",
+      "dependencies": "OEIS OFFSET and the first line of FORMULA supply the indexing, and PowerSeries.constantCoeff encodes the constant-term condition.",
+      "hypotheses": "The series starts at degree one, so Lean explicitly assumes that the constant coefficient of A is zero.",
+      "nonvacuity": "The specialization generatingSeries 4 in the fixed Lean file has zero constant coefficient by generating_equation.",
+      "quantifiers": "Every integral formal series with the defining data is covered by the universal binder over A.",
+      "scope_and_credit": "Hanna supplies the integer sequence with this ordinary series. TrureTuring supplies formal existence and uniqueness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The correction starts at degree two, with coefficient a(1), so the inner series has constant term zero and linear coefficient one.",
+      "clause": "integral-inner-series",
+      "conclusion": "Subtracting the integral rescaled correction from X gives the inner series used as the second argument of substitution.",
+      "definitions": "The coefficient of degree k+2 in xA(4x)/4 is 4^k times a(k+1), exactly the coefficient obtained from X squared times mk.",
+      "dependencies": "The source uses scaling by four in NAME and FORMULA (1); the target uses the coefficient constructor and multiplication by X squared.",
+      "hypotheses": "Because A has zero constant coefficient, all terms of xA(4x) have a factor of four in their integer coefficients.",
+      "nonvacuity": "At k=0 the factor is 4^0 and the correction may be nonzero. The fixed concrete series has a(1)=1.",
+      "quantifiers": "For every series A in the target, the inner construction uses its coefficient at k+1 for each natural k.",
+      "scope_and_credit": "The integral rewriting encodes Hanna’s scale-four expression. The fixed TrureTuring definition of argument uses the same shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner constant coefficient is zero and its coefficient of X is one, so the equation is defined starting at degree zero.",
+      "clause": "defining-composition",
+      "conclusion": "All series satisfying this oriented equation fall under the coefficient conclusion. Fixed uniqueness identifies them with generatingSeries 4.",
+      "definitions": "The outer series is A, the argument is x minus xA(4x)/4, and the resulting formal series is x.",
+      "dependencies": "The composition direction agrees with NAME and FORMULA (1). The fixed rational-form declaration also states this divided equation.",
+      "hypotheses": "The equation is the second premise of the target. The inner series has zero constant term, which makes substitution valid.",
+      "nonvacuity": "At q=4 the fixed generating_equation supplies a concrete witness for the equation together with zero outer constant coefficient.",
+      "quantifiers": "The composition equation is assumed for the same arbitrary series A before the target quantifies over the index n.",
+      "scope_and_credit": "Hanna states the composition as defining data. TrureTuring formalizes existence and uniqueness for the same integral equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n=1 is included, and the source and Lean both leave out index zero. There is no upper bound on n.",
+      "clause": "all-positive-indices-mod-five",
+      "conclusion": "An integer is congruent to one modulo five exactly when its remainder modulo five is one. The target asserts this congruence.",
+      "definitions": "The coefficient of X to the power n is PowerSeries.coeff n A, and its Euclidean remainder modulo positive five is used.",
+      "dependencies": "The second COMMENTS conjecture gives residue one and modulus five; the fixed hanna_a393856 declaration uses the same remainder equality.",
+      "hypotheses": "For each A satisfying the two series premises, the only hypothesis on the coefficient index is 1 ≤ n.",
+      "nonvacuity": "The witness generatingSeries 4 satisfies the defining conditions and the quantified range contains index one and all larger indices.",
+      "quantifiers": "Every integer n at least one corresponds exactly to a natural n satisfying 1 ≤ n, with the same universal requirement.",
+      "scope_and_credit": "The target records Hanna’s second conjecture. His separate parity equivalence is separately indexed, and TrureTuring receives proof credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fe3ae83603a3acfc15a21ae9569b8ccb1a0ae86396a6b4acf5fef1c8f0ac936e",
+  "repository": "lean4human/L4H-20261210-121321-4303-hanna-a393856-scaled-reversion-mod-five",
+  "reviewer_operation": "site-review-RAO9ritIcptRgiYoYlPn0KZMrBQW5WjIHoWf7XJXUKc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen OEIS entry states two distinct conjectures. For the second COMMENTS conjecture the proof obligations are the integer ordinary series starting in degree one, the exact scale-four inner argument, the displayed composition equal to x, and the residue-one conclusion for every positive index. The domain and premises are explicit in Target.lean. The fixed TrureTuring existence and uniqueness declarations identify its series with the source-defined series. The earlier COMMENTS parity equivalence has its own source coordinate, and A393857 uses a different scale and modulus.",
+  "source_digest": "8775cc13bafeaad7067152f41df7acc92eb329ec948d24abe774956681da240b",
+  "target_id": "proposition"
+}
