@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121321-4303-hanna-a393856-scaled-reversion-mod-five",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the coefficient of $x^n$ in the ordinary formal generating series $A(x)$ of OEIS A393856. Prove or disprove that $a(n)\\equiv 1\\pmod{5}$ for every integer $n\\ge 1$.",
+          "title": "Hanna’s modulo-five conjecture for OEIS A393856",
+          "value": "The conjecture asks whether the coefficients of a series defined by a self-referential composition have the same residue modulo five at every positive degree."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 是 OEIS A393856 的普通形式生成级数 $A(x)$ 中 $x^n$ 的系数。证明或否证对每个整数 $n\\ge 1$ 都有 $a(n)\\equiv 1\\pmod{5}$。",
+          "title": "Hanna 的 OEIS A393856 模 5 同余猜想",
+          "value": "这条猜想问的是，由含自身的复合方程所确定的级数，其各正次数系数模 5 是否都同余于 1。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "COMMENTS, second conjecture (“Conjecture: a(n) == 1 (mod 5) for n >= 1.”). See NAME and FORMULA (1) for the defining equation and OFFSET for the starting index.",
+        "path": "README.md",
+        "prior_credit": "Hanna posed the congruence in OEIS A393856. TrureTuring’s pinned Lean theorem hanna_a393856 proves it for every positive index.",
+        "revision": "4131fa75a066f8c2bcda346e4e5d61fa946b5f06",
+        "sha256": "8775cc13bafeaad7067152f41df7acc92eb329ec948d24abe774956681da240b"
+      },
+      "state": "preparing",
+      "target_digest": "647e342eefdd3022f45c347d8c1768ad719c364b0a9e6e783c3b7a2952dc4362"
+    }
+  }
 }
