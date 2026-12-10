@@ -24,6 +24,30 @@
           "value": "这条猜想问的是，由含自身的复合方程所确定的级数，其各正次数系数模 5 是否都同余于 1。"
         }
       },
+      "review": {
+        "boundary_cases": "The defining series has zero constant term. The inner term starts with X and the asserted coefficient range begins at degree one.",
+        "correspondence": {
+          "conclusion": "At each positive index, Lean states that the integer coefficient has remainder one modulo five, which is the original congruence.",
+          "correspondence": "Reindexing n=k+1 gives the correction term of degree k+2, with weight 4^k. The pinned existence and uniqueness statements identify the series.",
+          "definitions": "The series has integer coefficients starting at degree one. The Lean inner series uses X squared and the shifted coefficients to encode x minus xA(4x)/4.",
+          "hypotheses": "Lean assumes zero constant coefficient and the displayed composition equal to X for the same integral formal series.",
+          "reviewer": "site-review-RAO9ritIcptRgiYoYlPn0KZMrBQW5WjIHoWf7XJXUKc",
+          "scope": "The second COMMENTS conjecture covers all positive indices at scale four. The first COMMENTS conjecture is a separate parity equivalence.",
+          "source_statement": "OEIS A393856, second conjecture in COMMENTS, asserts a(n) == 1 (mod 5) for n >= 1. NAME, OFFSET and FORMULA (1) define the sequence."
+        },
+        "dependencies": "The target uses Mathlib PowerSeries.subst. Pinned TrureTuring argument, generating_equation and generating_unique identify the source series.",
+        "domains": "The coefficient ring is the integers and the index ranges over the positive naturals, equivalently the integers at least one.",
+        "evidence": {
+          "audit_sha256": "b4bb71dcfe6427008ff1bfcc49bbdd537e8416c9963f877ac00a75547a6d6435",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe3ae83603a3acfc15a21ae9569b8ccb1a0ae86396a6b4acf5fef1c8f0ac936e"
+        },
+        "nonvacuity": "The fixed generating_equation at scale four supplies an integral solution of the composition with zero constant coefficient and linear coefficient one.",
+        "preparer": "site-publication-4131fa75a066f8c2bcda346e4e5d61fa946b5f06",
+        "reviewer": "site-review-RAO9ritIcptRgiYoYlPn0KZMrBQW5WjIHoWf7XJXUKc",
+        "source_sha256": "8775cc13bafeaad7067152f41df7acc92eb329ec948d24abe774956681da240b",
+        "target_digest": "647e342eefdd3022f45c347d8c1768ad719c364b0a9e6e783c3b7a2952dc4362"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "4131fa75a066f8c2bcda346e4e5d61fa946b5f06",
         "sha256": "8775cc13bafeaad7067152f41df7acc92eb329ec948d24abe774956681da240b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "647e342eefdd3022f45c347d8c1768ad719c364b0a9e6e783c3b7a2952dc4362"
     }
   }
